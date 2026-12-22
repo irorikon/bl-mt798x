@@ -24,6 +24,7 @@
 
 #include "../board/mediatek/common/boot_helper.h"
 #include "fs.h"
+#include "dhcpd.h"
 
 enum {
 	FW_TYPE_GPT,
@@ -477,7 +478,17 @@ int start_web_failsafe(void)
 	httpd_register_uri_handler(inst, "/version", &version_handler, NULL);
 	httpd_register_uri_handler(inst, "", &not_found_handler, NULL);
 
+	/*
+	 * Initialize the network stack first so that the UDP handler
+	 * registered by the DHCP server is not cleared by net_init()
+	 * inside net_loop().
+	 */
+	net_init();
+	dhcpd_start();
+
 	net_loop(TCP);
+
+	dhcpd_stop();
 
 	return 0;
 }

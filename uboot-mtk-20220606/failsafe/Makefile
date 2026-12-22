@@ -2,7 +2,7 @@
 
 ifeq ($(CONFIG_SPL_BUILD),)
 
-obj-y += fs.o failsafe.o
+obj-y += fs.o failsafe.o dhcpd.o
 
 fs.o: $(shell export LC_ALL=C;cd $(srctree)/failsafe;rm -rf httpd-fsdata.c;./makefsdata)
 

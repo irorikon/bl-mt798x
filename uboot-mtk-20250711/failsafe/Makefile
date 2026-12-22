@@ -4,6 +4,6 @@ ifeq ($(CONFIG_XPL_BUILD),)
 
 obj-y += fsdata/
 
-obj-y += fs.o failsafe.o
+obj-y += fs.o failsafe.o dhcpd.o
 
 endif
